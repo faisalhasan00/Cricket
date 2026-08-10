@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import slider1 from '../assets/hero_slider1.png';
 import slider2 from '../assets/hero_slider2.png';
 import slider3 from '../assets/hero_slider3.png';
@@ -112,9 +112,9 @@ export default function Hero({ onExploreClick }) {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  background: 'rgba(212, 175, 55, 0.2)',
-                  border: '1px solid #D4AF37',
-                  color: '#FDE68A',
+                  background: 'rgba(220, 38, 38, 0.25)',
+                  border: '1px solid #DC2626',
+                  color: '#FFFFFF',
                   padding: '0.2rem 0.65rem',
                   borderRadius: '9999px',
                   fontSize: '0.7rem',
@@ -123,7 +123,6 @@ export default function Hero({ onExploreClick }) {
                   marginBottom: '0.85rem',
                   textTransform: 'uppercase'
                 }}>
-                  <Sparkles size={12} color="#D4AF37" />
                   <span>{slide.tag}</span>
                 </div>
 
@@ -158,11 +157,13 @@ export default function Hero({ onExploreClick }) {
                     transition: 'all 0.25s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = '#FFFFFF';
-                    e.currentTarget.style.color = '#0F172A';
+                    e.currentTarget.style.background = '#DC2626';
+                    e.currentTarget.style.borderColor = '#DC2626';
+                    e.currentTarget.style.color = '#FFFFFF';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = 'transparent';
+                    e.currentTarget.style.borderColor = '#FFFFFF';
                     e.currentTarget.style.color = '#FFFFFF';
                   }}
                 >
@@ -244,7 +245,7 @@ export default function Hero({ onExploreClick }) {
               width: idx === currentIndex ? '28px' : '8px',
               height: '8px',
               borderRadius: '4px',
-              background: idx === currentIndex ? '#D4AF37' : 'rgba(255, 255, 255, 0.4)',
+              background: idx === currentIndex ? '#DC2626' : 'rgba(255, 255, 255, 0.4)',
               border: 'none',
               cursor: 'pointer',
               transition: 'all 0.3s ease'

@@ -51,7 +51,7 @@ export default function FaqSection() {
             textTransform: 'uppercase',
             marginBottom: '0.5rem'
           }}>
-            <HelpCircle size={14} color="#D4AF37" />
+            <HelpCircle size={14} color="#DC2626" />
             <span>EVERYTHING YOU NEED TO KNOW</span>
           </div>
 
@@ -69,8 +69,8 @@ export default function FaqSection() {
                 style={{
                   background: '#FFFFFF',
                   borderRadius: '14px',
-                  border: `1px solid ${isOpen ? '#D4AF37' : '#E2E8F0'}`,
-                  boxShadow: isOpen ? '0 4px 15px rgba(212, 175, 55, 0.1)' : '0 2px 6px rgba(0,0,0,0.02)',
+                  border: `1px solid ${isOpen ? '#DC2626' : '#E2E8F0'}`,
+                  boxShadow: isOpen ? '0 4px 15px rgba(220, 38, 38, 0.1)' : '0 2px 6px rgba(0,0,0,0.02)',
                   overflow: 'hidden',
                   transition: 'all 0.25s ease'
                 }}
@@ -95,7 +95,7 @@ export default function FaqSection() {
                   <span>{faq.q}</span>
                   <ChevronDown
                     size={18}
-                    color={isOpen ? '#D4AF37' : '#64748B'}
+                    color={isOpen ? '#DC2626' : '#64748B'}
                     style={{
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 0.3s ease'

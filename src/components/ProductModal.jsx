@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Heart, ShoppingBag, ShieldCheck, Hammer, Sparkles, Check, Truck, ArrowRight } from 'lucide-react';
+import { X, Heart, ShoppingBag, ShieldCheck, Hammer, Check, Truck, ArrowRight } from 'lucide-react';
 
 export default function ProductModal({
   product,
@@ -166,7 +166,7 @@ export default function ProductModal({
                   flex: 1,
                   background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
                   color: '#FFFFFF',
-                  border: '1px solid #D4AF37',
+                  border: '1px solid #DC2626',
                   padding: '0.85rem',
                   borderRadius: '12px',
                   fontWeight: 800,
@@ -177,7 +177,7 @@ export default function ProductModal({
                   gap: '0.6rem',
                   boxShadow: '0 4px 15px rgba(15, 23, 42, 0.2)'
                 }}>
-                <ShoppingBag size={18} color="#D4AF37" />
+                <ShoppingBag size={18} color="#EF4444" />
                 <span>Add To Cart • ₹{totalPrice.toLocaleString('en-IN')}</span>
               </button>
 

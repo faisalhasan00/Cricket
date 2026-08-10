@@ -36,9 +36,9 @@ export default function Navbar({
             alignItems: 'center',
             justify: 'center',
             boxShadow: '0 4px 12px rgba(15, 23, 42, 0.15)',
-            border: '1px solid #D4AF37'
+            border: '1px solid #DC2626'
           }}>
-            <Award size={22} color="#D4AF37" />
+            <Award size={22} color="#DC2626" />
           </div>
           <div>
             <div className="heading-display" style={{
@@ -48,7 +48,7 @@ export default function Navbar({
               color: '#0F172A',
               letterSpacing: '0.05em'
             }}>
-              PRO <span style={{ color: '#D4AF37' }}>CRICKET</span>
+              PRO <span style={{ color: '#DC2626' }}>CRICKET</span>
             </div>
             <div style={{
               fontSize: '0.6rem',
@@ -113,15 +113,15 @@ export default function Navbar({
               alignItems: 'center',
               gap: '0.35rem',
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-              color: '#D4AF37',
-              border: '1px solid #D4AF37',
+              color: '#FFFFFF',
+              border: '1px solid #DC2626',
               padding: '0.45rem 0.8rem',
               borderRadius: '8px',
               fontWeight: 700,
               fontSize: '0.78rem',
               boxShadow: '0 4px 10px rgba(15,23,42,0.15)'
             }}>
-            <Sliders size={15} color="#D4AF37" />
+            <Sliders size={15} color="#EF4444" />
             <span>Custom Configurator</span>
           </button>
 
@@ -132,15 +132,15 @@ export default function Navbar({
               display: 'flex',
               alignItems: 'center',
               gap: '0.35rem',
-              background: '#FFFBEB',
-              color: '#92400E',
-              border: '1px solid #FDE68A',
+              background: '#FEF2F2',
+              color: '#991B1B',
+              border: '1px solid #FCA5A5',
               padding: '0.45rem 0.8rem',
               borderRadius: '8px',
               fontWeight: 600,
               fontSize: '0.78rem'
             }}>
-            <Compass size={15} color="#D4AF37" />
+            <Compass size={15} color="#DC2626" />
             <span>Bat Finder</span>
           </button>
 
@@ -186,7 +186,7 @@ export default function Navbar({
             style={{
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
               color: '#FFFFFF',
-              border: '1px solid #D4AF37',
+              border: '1px solid #DC2626',
               padding: '0.5rem 1rem',
               borderRadius: '10px',
               display: 'flex',
@@ -194,11 +194,11 @@ export default function Navbar({
               gap: '0.5rem',
               boxShadow: '0 4px 14px rgba(15, 23, 42, 0.15)'
             }}>
-            <ShoppingBag size={17} color="#D4AF37" />
+            <ShoppingBag size={17} color="#EF4444" />
             <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>Cart</span>
             <span style={{
-              background: '#D4AF37',
-              color: '#0F172A',
+              background: '#DC2626',
+              color: '#FFFFFF',
               fontWeight: 800,
               fontSize: '0.72rem',
               padding: '0.1rem 0.4rem',
@@ -222,17 +222,17 @@ export default function Navbar({
             style={{
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
               color: '#FFFFFF',
-              border: '1px solid #D4AF37',
+              border: '1px solid #DC2626',
               padding: '0.45rem 0.85rem',
               borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem'
             }}>
-            <ShoppingBag size={16} color="#D4AF37" />
+            <ShoppingBag size={16} color="#EF4444" />
             <span style={{
-              background: '#D4AF37',
-              color: '#0F172A',
+              background: '#DC2626',
+              color: '#FFFFFF',
               fontWeight: 800,
               fontSize: '0.7rem',
               padding: '0.1rem 0.35rem',
@@ -248,7 +248,7 @@ export default function Navbar({
             aria-label="Toggle Navigation Menu"
             style={{
               background: '#0F172A',
-              border: '1px solid #D4AF37',
+              border: '1px solid #DC2626',
               padding: '0.5rem',
               borderRadius: '8px',
               display: 'flex',
@@ -256,7 +256,7 @@ export default function Navbar({
               justify: 'center',
               boxShadow: '0 2px 8px rgba(15,23,42,0.2)'
             }}>
-            {mobileMenuOpen ? <X size={20} color="#D4AF37" /> : <Menu size={20} color="#D4AF37" />}
+            {mobileMenuOpen ? <X size={20} color="#FFFFFF" /> : <Menu size={20} color="#FFFFFF" />}
           </button>
         </div>
       </div>
@@ -305,14 +305,14 @@ export default function Navbar({
               justify: 'center',
               gap: '0.5rem',
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-              color: '#D4AF37',
-              border: '1px solid #D4AF37',
+              color: '#FFFFFF',
+              border: '1px solid #DC2626',
               padding: '0.7rem',
               borderRadius: '8px',
               fontWeight: 700,
               fontSize: '0.85rem'
             }}>
-            <Sliders size={16} color="#D4AF37" />
+            <Sliders size={16} color="#EF4444" />
             <span>Custom Bat Configurator</span>
           </button>
 
@@ -323,15 +323,15 @@ export default function Navbar({
               alignItems: 'center',
               justify: 'center',
               gap: '0.5rem',
-              background: '#FFFBEB',
-              color: '#92400E',
-              border: '1px solid #FDE68A',
+              background: '#FEF2F2',
+              color: '#991B1B',
+              border: '1px solid #FCA5A5',
               padding: '0.7rem',
               borderRadius: '8px',
               fontWeight: 700,
               fontSize: '0.85rem'
             }}>
-            <Compass size={16} color="#D4AF37" />
+            <Compass size={16} color="#DC2626" />
             <span>Bat Finder Wizard</span>
           </button>
 

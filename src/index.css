@@ -3,10 +3,9 @@
 :root {
   --primary-navy: #0F172A;
   --primary-dark: #020617;
-  --accent-gold: #D4AF37;
-  --accent-gold-hover: #B59226;
-  --accent-emerald: #059669;
   --accent-red: #DC2626;
+  --accent-red-hover: #B91C1C;
+  --accent-blue: #2563EB;
   --bg-light: #F8FAFC;
   --card-bg: #FFFFFF;
   --text-main: #0F172A;
@@ -147,10 +146,10 @@ input, select, textarea {
 }
 
 /* Badge Styles */
-.badge-gold {
-  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-  color: #92400E;
-  border: 1px solid #FDE68A;
+.badge-red {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
   font-weight: 700;
   font-size: 0.7rem;
   letter-spacing: 0.05em;
@@ -180,7 +179,7 @@ input, select, textarea {
 
 /* Glassmorphism Header */
 .glass-header {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);

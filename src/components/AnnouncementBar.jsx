@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Truck, PhoneCall, Sparkles } from 'lucide-react';
+import { ShieldCheck, Truck } from 'lucide-react';
 
 export default function AnnouncementBar() {
   return (
@@ -18,12 +18,11 @@ export default function AnnouncementBar() {
         gap: '0.4rem'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600 }}>
-          <Sparkles size={13} color="#D4AF37" />
           <span>OFFICIAL 2026 PLAYER EDITION COLLECTION</span>
           <span style={{
-            background: '#D4AF37',
-            color: '#0F172A',
-            padding: '0.1rem 0.35rem',
+            background: '#DC2626',
+            color: '#FFFFFF',
+            padding: '0.1rem 0.4rem',
             borderRadius: '4px',
             fontSize: '0.65rem',
             fontWeight: 800
@@ -32,7 +31,7 @@ export default function AnnouncementBar() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', fontSize: '0.72rem', color: '#94A3B8' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <Truck size={13} color="#D4AF37" />
+            <Truck size={13} color="#EF4444" />
             <span>Free Shipping Over ₹4,999</span>
           </div>
           <div className="mobile-hide" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>

@@ -50,8 +50,8 @@ export default function ProductCard({
         {product.badge && (
           <span style={{
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-            color: '#D4AF37',
-            border: '1px solid #D4AF37',
+            color: '#FFFFFF',
+            border: '1px solid #DC2626',
             fontSize: '0.65rem',
             fontWeight: 800,
             padding: '0.2rem 0.55rem',
@@ -154,7 +154,7 @@ export default function ProductCard({
             boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
           }}
         >
-          <Eye size={14} color="#D4AF37" />
+          <Eye size={14} color="#EF4444" />
           <span>Quick View</span>
         </button>
       </div>
@@ -199,7 +199,7 @@ export default function ProductCard({
             style={{
               background: isInCart ? '#10B981' : 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
               color: '#FFFFFF',
-              border: isInCart ? '1px solid #10B981' : '1px solid #D4AF37',
+              border: isInCart ? '1px solid #10B981' : '1px solid #DC2626',
               padding: '0.55rem 0.85rem',
               borderRadius: '8px',
               fontWeight: 700,
@@ -209,7 +209,7 @@ export default function ProductCard({
               gap: '0.35rem'
             }}
           >
-            {isInCart ? <Check size={14} /> : <ShoppingBag size={14} color="#D4AF37" />}
+            {isInCart ? <Check size={14} /> : <ShoppingBag size={14} color="#EF4444" />}
             <span>{isInCart ? 'Added' : 'Add'}</span>
           </button>
         </div>

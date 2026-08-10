@@ -40,7 +40,7 @@ export default function ProductFilter({
                 style={{
                   background: isActive ? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' : '#F8FAFC',
                   color: isActive ? '#FFFFFF' : '#475569',
-                  border: isActive ? '1px solid #D4AF37' : '1px solid #E2E8F0',
+                  border: isActive ? '1px solid #DC2626' : '1px solid #E2E8F0',
                   padding: '0.45rem 0.95rem',
                   borderRadius: '9999px',
                   fontWeight: isActive ? 700 : 500,
@@ -94,7 +94,7 @@ export default function ProductFilter({
         flexWrap: 'wrap'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600, color: '#0F172A' }}>
-          <SlidersHorizontal size={14} color="#D4AF37" />
+          <SlidersHorizontal size={14} color="#DC2626" />
           <span>Max Price: ₹{maxPrice.toLocaleString('en-IN')}</span>
         </div>
 
@@ -108,7 +108,7 @@ export default function ProductFilter({
           style={{
             flex: 1,
             minWidth: '160px',
-            accentColor: '#D4AF37',
+            accentColor: '#DC2626',
             cursor: 'pointer'
           }}
         />

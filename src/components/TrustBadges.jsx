@@ -35,7 +35,7 @@ export default function TrustBadges() {
                 borderRadius: '10px',
                 border: '1px solid #F1F5F9'
               }}>
-                <Icon size={18} color="#D4AF37" />
+                <Icon size={18} color="#DC2626" />
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0F172A' }}>
                   {b.title}
                 </span>
