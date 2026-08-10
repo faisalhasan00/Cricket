@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ShowroomBatWall from './components/ShowroomBatWall';
 import TrustBadges from './components/TrustBadges';
 import ProductFilter from './components/ProductFilter';
 import ProductCard from './components/ProductCard';
@@ -12,6 +13,7 @@ import BatFinderWizard from './components/BatFinderWizard';
 import ReviewsSection from './components/ReviewsSection';
 import BatCareGuideModal from './components/BatCareGuideModal';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 import Toast from './components/Toast';
 
 import { PRODUCTS } from './data/products';
@@ -38,6 +40,11 @@ export default function App() {
     setTimeout(() => {
       setToastMessage('');
     }, 3000);
+  };
+
+  const scrollToCatalog = () => {
+    const el = document.getElementById('catalog-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   // Cart Actions
@@ -119,14 +126,13 @@ export default function App() {
       />
 
       <Hero
-        onExploreClick={() => {
-          const el = document.getElementById('catalog-section');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}
+        onExploreClick={scrollToCatalog}
         onKnockingClick={() => setIsCareGuideOpen(true)}
       />
 
       <TrustBadges />
+
+      <ShowroomBatWall onExploreClick={scrollToCatalog} />
 
       {/* Main Product Catalog Section */}
       <main id="catalog-section" style={{ flex: 1, padding: '3.5rem 0' }}>
@@ -206,6 +212,9 @@ export default function App() {
       <ReviewsSection />
 
       <Footer onOpenCareGuide={() => setIsCareGuideOpen(true)} />
+
+      {/* Floating Elements */}
+      <WhatsAppButton />
 
       {/* Modals & Drawers */}
       <ProductModal
