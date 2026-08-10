@@ -106,7 +106,7 @@ export default function Footer({ onOpenCareGuide }) {
           color: '#64748B'
         }}>
           <div>
-            © 2026 PRO CRICKET CRAFTSMEN. Inspired by SS Ton, SG, MRF, Gray-Nicolls, Kookaburra & DSC.
+            © 2026 PRO CRICKET CRAFTSMEN. Created by Faisal. Inspired by SS Ton, SG, MRF, Gray-Nicolls, Kookaburra & DSC.
           </div>
           <div style={{ display: 'flex', gap: '1rem', fontWeight: 600 }}>
             <span>Privacy Policy</span>
