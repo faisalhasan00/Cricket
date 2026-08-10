@@ -1,41 +1,37 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import slider1 from '../assets/hero_slider1.png';
 import slider2 from '../assets/hero_slider2.png';
 import slider3 from '../assets/hero_slider3.png';
 
-export default function Hero({ onExploreClick, onKnockingClick }) {
+export default function Hero({ onExploreClick }) {
   const SLIDES = [
     {
       id: 1,
       image: slider1,
-      tag: 'NEW 2026 PLAYER EDITION',
+      tag: 'NEW COLLECTION',
       title: 'PUT OUR NEWEST GEAR TO WORK.',
-      subtitle: 'HAND-CRAFTED GRADE 1+ ENGLISH WILLOW & PRO MATCH PROTECTION',
       btnText: 'SHOP NOW'
     },
     {
       id: 2,
       image: slider2,
-      tag: 'MASTER SHOWROOM SERIES',
-      title: 'THE CHAMPIONS SHOWROOM COLLECTION.',
-      subtitle: 'EXPLORE OUR ILLUMINATED DISPLAY WILLOW CLEFTS',
-      btnText: 'EXPLORE SHOWROOM'
+      tag: 'PRO SHOWROOM',
+      title: 'THE CHAMPIONS VAULT.',
+      btnText: 'EXPLORE'
     },
     {
       id: 3,
       image: slider3,
-      tag: 'MATCH DAY DOMINANCE',
-      title: 'BUILT FOR EXPLOSIVE DOMINANCE.',
-      subtitle: 'UNMATCHED PING & BALANCE FOR TURF MATCHES',
-      btnText: 'VIEW MATCH BATS'
+      tag: 'MATCH DAY',
+      title: 'BUILT FOR DOMINANCE.',
+      btnText: 'VIEW BATS'
     }
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Auto scroll effect
   useEffect(() => {
     if (isHovered) return;
     const interval = setInterval(() => {
@@ -57,14 +53,13 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
       style={{
         position: 'relative',
         width: '100%',
-        height: '520px',
+        height: '480px',
         overflow: 'hidden',
         background: '#0B132B'
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Slides */}
       {SLIDES.map((slide, index) => {
         const isActive = index === currentIndex;
         return (
@@ -79,7 +74,6 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
               pointerEvents: isActive ? 'auto' : 'none'
             }}
           >
-            {/* Background Image */}
             <img
               src={slide.image}
               alt={slide.title}
@@ -92,16 +86,14 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
               }}
             />
 
-            {/* Dark Gradient Overlay */}
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.3) 50%, rgba(15, 23, 42, 0.6) 100%)'
+                background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.25) 60%, rgba(15, 23, 42, 0.5) 100%)'
               }}
             />
 
-            {/* Hero Overlay Content */}
             <div
               className="container"
               style={{
@@ -115,7 +107,7 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
                 padding: '0 2rem'
               }}
             >
-              <div style={{ maxWidth: '680px' }}>
+              <div style={{ maxWidth: '640px' }}>
                 <div style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -123,49 +115,34 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
                   background: 'rgba(212, 175, 55, 0.2)',
                   border: '1px solid #D4AF37',
                   color: '#FDE68A',
-                  padding: '0.25rem 0.75rem',
+                  padding: '0.2rem 0.65rem',
                   borderRadius: '9999px',
-                  fontSize: '0.75rem',
+                  fontSize: '0.7rem',
                   fontWeight: 800,
                   letterSpacing: '0.1em',
-                  marginBottom: '1rem',
-                  textTransform: 'uppercase',
-                  backdropFilter: 'blur(4px)'
+                  marginBottom: '0.85rem',
+                  textTransform: 'uppercase'
                 }}>
-                  <Sparkles size={13} color="#D4AF37" />
+                  <Sparkles size={12} color="#D4AF37" />
                   <span>{slide.tag}</span>
                 </div>
 
                 <h1
                   className="heading-display"
                   style={{
-                    fontSize: '3.5rem',
+                    fontSize: '3.4rem',
                     fontWeight: 700,
                     lineHeight: 0.95,
                     color: '#FFFFFF',
                     letterSpacing: '0.04em',
-                    marginBottom: '0.85rem',
+                    marginBottom: '1.75rem',
                     textShadow: '0 4px 20px rgba(0,0,0,0.5)'
                   }}
                 >
                   {slide.title}
                 </h1>
 
-                <p
-                  style={{
-                    fontSize: '0.92rem',
-                    fontWeight: 600,
-                    color: '#E2E8F0',
-                    letterSpacing: '0.08em',
-                    marginBottom: '2rem',
-                    textTransform: 'uppercase',
-                    opacity: 0.9
-                  }}
-                >
-                  {slide.subtitle}
-                </p>
-
-                {/* Minimalist Border Button (Exactly matching reference screenshot) */}
+                {/* Sleek Minimalist Border Button */}
                 <button
                   onClick={onExploreClick}
                   style={{
@@ -178,8 +155,7 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
                     letterSpacing: '0.15em',
                     textTransform: 'uppercase',
                     cursor: 'pointer',
-                    transition: 'all 0.25s ease',
-                    backdropFilter: 'blur(4px)'
+                    transition: 'all 0.25s ease'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = '#FFFFFF';
@@ -207,21 +183,20 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
           left: '20px',
           top: '50%',
           transform: 'translateY(-50%)',
-          background: 'rgba(15, 23, 42, 0.5)',
+          background: 'rgba(15, 23, 42, 0.4)',
           color: '#FFF',
           border: '1px solid rgba(255, 255, 255, 0.2)',
-          width: '44px',
-          height: '44px',
+          width: '40px',
+          height: '40px',
           borderRadius: '50%',
           display: 'flex',
           alignItems: 'center',
           justify: 'center',
           cursor: 'pointer',
-          zIndex: 20,
-          backdropFilter: 'blur(4px)'
+          zIndex: 20
         }}
       >
-        <ChevronLeft size={24} />
+        <ChevronLeft size={22} />
       </button>
 
       <button
@@ -232,21 +207,20 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
           right: '20px',
           top: '50%',
           transform: 'translateY(-50%)',
-          background: 'rgba(15, 23, 42, 0.5)',
+          background: 'rgba(15, 23, 42, 0.4)',
           color: '#FFF',
           border: '1px solid rgba(255, 255, 255, 0.2)',
-          width: '44px',
-          height: '44px',
+          width: '40px',
+          height: '40px',
           borderRadius: '50%',
           display: 'flex',
           alignItems: 'center',
           justify: 'center',
           cursor: 'pointer',
-          zIndex: 20,
-          backdropFilter: 'blur(4px)'
+          zIndex: 20
         }}
       >
-        <ChevronRight size={24} />
+        <ChevronRight size={22} />
       </button>
 
       {/* Dot Indicators */}
@@ -257,7 +231,7 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
           left: '50%',
           transform: 'translateX(-50%)',
           display: 'flex',
-          gap: '0.6rem',
+          gap: '0.5rem',
           zIndex: 20
         }}
       >
@@ -267,9 +241,9 @@ export default function Hero({ onExploreClick, onKnockingClick }) {
             onClick={() => setCurrentIndex(idx)}
             aria-label={`Go to slide ${idx + 1}`}
             style={{
-              width: idx === currentIndex ? '32px' : '10px',
-              height: '10px',
-              borderRadius: '5px',
+              width: idx === currentIndex ? '28px' : '8px',
+              height: '8px',
+              borderRadius: '4px',
               background: idx === currentIndex ? '#D4AF37' : 'rgba(255, 255, 255, 0.4)',
               border: 'none',
               cursor: 'pointer',

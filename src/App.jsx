@@ -142,12 +142,9 @@ export default function App() {
       {/* Main Product Catalog Section */}
       <main id="catalog-section" style={{ flex: 1, padding: '3.5rem 0' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D4AF37', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-              MASTER-CRAFTED CRICKET EQUIPMENT
-            </span>
-            <h2 className="heading-display" style={{ fontSize: '2.8rem', fontWeight: 700, color: '#0F172A', marginTop: '0.25rem' }}>
-              PRO CHAMPIONSHIP STORE CATALOG
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <h2 className="heading-display" style={{ fontSize: '2.5rem', fontWeight: 700, color: '#0F172A' }}>
+              PRO STORE CATALOG
             </h2>
           </div>
 
