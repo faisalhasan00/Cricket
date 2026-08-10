@@ -191,11 +191,11 @@ export default function ProductCard({
           <div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A' }}>
-                ${product.price}
+                ₹{product.price.toLocaleString('en-IN')}
               </span>
               {product.originalPrice && (
                 <span style={{ fontSize: '0.8rem', color: '#94A3B8', textDecoration: 'line-through' }}>
-                  ${product.originalPrice}
+                  ₹{product.originalPrice.toLocaleString('en-IN')}
                 </span>
               )}
             </div>

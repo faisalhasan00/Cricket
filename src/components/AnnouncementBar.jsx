@@ -33,7 +33,7 @@ export default function AnnouncementBar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', fontSize: '0.75rem', color: '#94A3B8' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Truck size={13} color="#D4AF37" />
-            <span>Free Express Shipping Worldwide Over $200</span>
+            <span>Free Express Shipping Across India & Worldwide Over ₹4,999</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <ShieldCheck size={13} color="#10B981" />

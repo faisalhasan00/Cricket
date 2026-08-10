@@ -155,11 +155,11 @@ export default function ProductModal({
           {/* Price */}
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', marginBottom: '1.25rem' }}>
             <span style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A' }}>
-              ${product.price}
+              ₹{product.price.toLocaleString('en-IN')}
             </span>
             {product.originalPrice && (
               <span style={{ fontSize: '1rem', color: '#94A3B8', textDecoration: 'line-through' }}>
-                ${product.originalPrice}
+                ₹{product.originalPrice.toLocaleString('en-IN')}
               </span>
             )}
             <span style={{ background: '#ECFDF5', color: '#047857', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700 }}>
@@ -315,7 +315,7 @@ export default function ProductModal({
                 boxShadow: '0 6px 16px rgba(15, 23, 42, 0.2)'
               }}>
               <ShoppingBag size={18} color="#D4AF37" />
-              <span>Add to Cart (${product.price * quantity})</span>
+              <span>Add to Cart (₹{(product.price * quantity).toLocaleString('en-IN')})</span>
             </button>
           </div>
         </div>

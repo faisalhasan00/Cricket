@@ -98,27 +98,27 @@ export default function ProductFilter({
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600, color: '#0F172A' }}>
           <SlidersHorizontal size={14} color="#D4AF37" />
-          <span>Max Price: ${maxPrice}</span>
+          <span>Max Price: ₹{maxPrice.toLocaleString('en-IN')}</span>
         </div>
 
         <input
           type="range"
-          min="50"
-          max="650"
-          step="10"
+          min="4000"
+          max="50000"
+          step="1000"
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           style={{
             flex: 1,
-            maxWidth: '240px',
+            maxWidth: '260px',
             accentColor: '#D4AF37',
             cursor: 'pointer'
           }}
         />
 
-        {maxPrice < 650 && (
+        {maxPrice < 50000 && (
           <button
-            onClick={() => setMaxPrice(650)}
+            onClick={() => setMaxPrice(50000)}
             style={{ background: 'none', border: 'none', color: '#DC2626', fontSize: '0.75rem', fontWeight: 700 }}>
             Reset Price
           </button>

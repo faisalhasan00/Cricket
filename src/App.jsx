@@ -22,7 +22,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
-  const [maxPrice, setMaxPrice] = useState(650);
+  const [maxPrice, setMaxPrice] = useState(50000);
 
   // Modals & Drawers
   const [quickViewProduct, setQuickViewProduct] = useState(null);
@@ -168,7 +168,7 @@ export default function App() {
                 onClick={() => {
                   setSelectedCategory('all');
                   setSearchQuery('');
-                  setMaxPrice(650);
+                  setMaxPrice(50000);
                 }}
                 style={{
                   background: '#0F172A',

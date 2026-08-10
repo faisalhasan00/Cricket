@@ -15,11 +15,11 @@ export default function CheckoutModal({
   const [formData, setFormData] = useState({
     fullName: 'Faisal Ahmad',
     email: 'faisal@example.com',
-    phone: '+1 (555) 019-2834',
+    phone: '+91 98765 43210',
     address: '100 Cricket Stadium Way, Suite 400',
-    city: 'London',
-    country: 'United Kingdom',
-    zip: 'SW1A 1AA',
+    city: 'Mumbai',
+    country: 'India',
+    zip: '400001',
     cardNum: '•••• •••• •••• 4242',
     expiry: '12/28',
     cvv: '999'
@@ -175,11 +175,11 @@ export default function CheckoutModal({
                   value={formData.country}
                   onChange={handleChange}
                   style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem', background: '#FFF' }}>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="United States">United States</option>
                   <option value="India">India</option>
+                  <option value="United Kingdom">United Kingdom</option>
                   <option value="Australia">Australia</option>
                   <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="United States">United States</option>
                   <option value="New Zealand">New Zealand</option>
                 </select>
               </div>
@@ -218,10 +218,10 @@ export default function CheckoutModal({
               marginBottom: '1.25rem'
             }}>
               <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.4rem' }}>
-                Order Summary (${summary.grandTotal.toFixed(2)})
+                Order Summary (₹{summary.grandTotal.toLocaleString('en-IN')})
               </div>
               <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
-                Items: {cartItems.length} • Free Knocking Included • Shipping: {summary.shippingCost === 0 ? 'FREE' : `$${summary.shippingCost}`}
+                Items: {cartItems.length} • Free Knocking Included • Shipping: {summary.shippingCost === 0 ? 'FREE' : `₹${summary.shippingCost}`}
               </div>
             </div>
 
@@ -229,7 +229,7 @@ export default function CheckoutModal({
               <div style={{ padding: '0.85rem', border: '2px solid #D4AF37', borderRadius: '10px', background: '#FFFBEB', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <CreditCard size={20} color="#D4AF37" />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>Credit / Debit Card (Visa, Mastercard, AMEX)</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>UPI / NetBanking / Cards (Visa, Mastercard, RuPay)</div>
                   <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Instant clearance & dispatch setup</div>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export default function CheckoutModal({
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1.5rem' }}>
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', display: 'block', marginBottom: '0.2rem' }}>
-                  Card Number
+                  Card Number / UPI ID
                 </label>
                 <input
                   type="text"
@@ -293,7 +293,7 @@ export default function CheckoutModal({
                   border: 'none',
                   boxShadow: '0 8px 20px rgba(5, 150, 105, 0.25)'
                 }}>
-                Pay ${summary.grandTotal.toFixed(2)} & Place Order 🎉
+                Pay ₹{summary.grandTotal.toLocaleString('en-IN')} & Place Order 🎉
               </button>
             </div>
           </div>
@@ -342,7 +342,7 @@ export default function CheckoutModal({
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: '#64748B' }}>Estimated Delivery:</span>
-                <span style={{ fontWeight: 700, color: '#059669' }}>3 - 5 Business Days (Express Insured Air)</span>
+                <span style={{ fontWeight: 700, color: '#059669' }}>2 - 4 Business Days (Express Air Shipping)</span>
               </div>
             </div>
 

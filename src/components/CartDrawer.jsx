@@ -19,10 +19,10 @@ export default function CartDrawer({
 
   const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const discountAmount = subtotal * discountRate;
-  const shippingCost = subtotal > 200 || cartItems.length === 0 ? 0 : 25;
+  const freeShippingThreshold = 4999;
+  const shippingCost = subtotal >= freeShippingThreshold || cartItems.length === 0 ? 0 : 250;
   const grandTotal = Math.max(0, subtotal - discountAmount + shippingCost);
 
-  const freeShippingThreshold = 200;
   const freeShippingProgress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
 
   const handleApplyPromo = () => {
@@ -84,9 +84,9 @@ export default function CartDrawer({
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#92400E', marginBottom: '0.3rem', display: 'flex', justifyContent: 'space-between' }}>
             <span>
               {subtotal >= freeShippingThreshold ? (
-                '🎉 You unlocked Free Express Worldwide Shipping!'
+                '🎉 You unlocked Free Express Shipping!'
               ) : (
-                `Add $${(freeShippingThreshold - subtotal).toFixed(2)} more for Free Shipping`
+                `Add ₹${(freeShippingThreshold - subtotal).toLocaleString('en-IN')} more for Free Shipping`
               )}
             </span>
           </div>
@@ -166,7 +166,7 @@ export default function CartDrawer({
                       marginTop: '0.5rem'
                     }}>
                       <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0F172A' }}>
-                        ${item.price}
+                        ₹{item.price.toLocaleString('en-IN')}
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #CBD5E1', borderRadius: '6px' }}>
@@ -242,17 +242,17 @@ export default function CartDrawer({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.85rem', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B' }}>
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               {discountAmount > 0 && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: '#059669', fontWeight: 600 }}>
                   <span>Discount ({(discountRate * 100)}%)</span>
-                  <span>-${discountAmount.toFixed(2)}</span>
+                  <span>-₹{discountAmount.toLocaleString('en-IN')}</span>
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B' }}>
                 <span>Shipping</span>
-                <span>{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
+                <span>{shippingCost === 0 ? 'FREE' : `₹${shippingCost.toLocaleString('en-IN')}`}</span>
               </div>
               <div style={{
                 display: 'flex',
@@ -264,7 +264,7 @@ export default function CartDrawer({
                 borderTop: '1px solid #E2E8F0'
               }}>
                 <span>Grand Total</span>
-                <span style={{ color: '#0F172A' }}>${grandTotal.toFixed(2)}</span>
+                <span style={{ color: '#0F172A' }}>₹{grandTotal.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
