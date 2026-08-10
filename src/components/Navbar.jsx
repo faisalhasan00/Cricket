@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Heart, Search, Award, Compass, HelpCircle } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Award, Compass, HelpCircle, Sliders } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -9,7 +9,8 @@ export default function Navbar({
   searchQuery,
   setSearchQuery,
   onOpenWizard,
-  onOpenCareGuide
+  onOpenCareGuide,
+  onOpenCustomizer
 }) {
   return (
     <header className="glass-header" style={{ position: 'sticky', top: 0, zIndex: 50 }}>
@@ -58,7 +59,7 @@ export default function Navbar({
         </div>
 
         {/* Search Bar */}
-        <div style={{ flex: 1, maxWidth: '420px', position: 'relative' }}>
+        <div style={{ flex: 1, maxWidth: '380px', position: 'relative' }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -71,7 +72,7 @@ export default function Navbar({
             <Search size={18} color="#64748B" style={{ marginRight: '0.5rem' }} />
             <input
               type="text"
-              placeholder="Search bats, English willow, Pittards gloves, pads..."
+              placeholder="Search bats, English willow, Pittards gloves..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -100,7 +101,27 @@ export default function Navbar({
         </div>
 
         {/* Actions & Utilities */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          {/* Custom Bat Configurator Button (Inspired by ZS Cricket) */}
+          <button
+            onClick={onOpenCustomizer}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+              color: '#D4AF37',
+              border: '1px solid #D4AF37',
+              padding: '0.5rem 0.85rem',
+              borderRadius: '8px',
+              fontWeight: 700,
+              fontSize: '0.8rem',
+              boxShadow: '0 4px 10px rgba(15,23,42,0.15)'
+            }}>
+            <Sliders size={16} color="#D4AF37" />
+            <span>Custom Bat Configurator</span>
+          </button>
+
           {/* Bat Finder Wizard Button */}
           <button
             onClick={onOpenWizard}
@@ -117,30 +138,13 @@ export default function Navbar({
               fontSize: '0.8rem'
             }}>
             <Compass size={16} color="#D4AF37" />
-            <span>Bat Finder Tool</span>
-          </button>
-
-          {/* Bat Care Guide */}
-          <button
-            onClick={onOpenCareGuide}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-              background: 'transparent',
-              color: '#475569',
-              padding: '0.5rem',
-              borderRadius: '8px',
-              fontWeight: 500,
-              fontSize: '0.8rem'
-            }}>
-            <HelpCircle size={16} color="#64748B" />
-            <span>Bat Care Guide</span>
+            <span>Bat Finder</span>
           </button>
 
           {/* Wishlist */}
           <button
             onClick={onOpenWishlist}
+            aria-label="Wishlist"
             style={{
               position: 'relative',
               background: '#F8FAFC',

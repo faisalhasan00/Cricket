@@ -10,6 +10,9 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import BatFinderWizard from './components/BatFinderWizard';
+import BatCustomizerModal from './components/BatCustomizerModal';
+import InstagramFeed from './components/InstagramFeed';
+import FaqSection from './components/FaqSection';
 import ReviewsSection from './components/ReviewsSection';
 import BatCareGuideModal from './components/BatCareGuideModal';
 import Footer from './components/Footer';
@@ -30,6 +33,7 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isCareGuideOpen, setIsCareGuideOpen] = useState(false);
   const [checkoutSummary, setCheckoutSummary] = useState({ subtotal: 0, discountAmount: 0, shippingCost: 0, grandTotal: 0 });
@@ -123,6 +127,7 @@ export default function App() {
         setSearchQuery={setSearchQuery}
         onOpenWizard={() => setIsWizardOpen(true)}
         onOpenCareGuide={() => setIsCareGuideOpen(true)}
+        onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
       <Hero
@@ -211,6 +216,10 @@ export default function App() {
 
       <ReviewsSection />
 
+      <InstagramFeed />
+
+      <FaqSection />
+
       <Footer onOpenCareGuide={() => setIsCareGuideOpen(true)} />
 
       {/* Floating Elements */}
@@ -223,6 +232,12 @@ export default function App() {
         onAddToCart={handleAddToCart}
         onToggleWishlist={handleToggleWishlist}
         isWishlisted={quickViewProduct ? wishlist.includes(quickViewProduct.id) : false}
+      />
+
+      <BatCustomizerModal
+        isOpen={isCustomizerOpen}
+        onClose={() => setIsCustomizerOpen(false)}
+        onAddToCart={handleAddToCart}
       />
 
       <CartDrawer
