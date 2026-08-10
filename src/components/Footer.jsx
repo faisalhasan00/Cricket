@@ -1,5 +1,4 @@
 import React from 'react';
-import { Award, ShieldCheck, Truck, PhoneCall, Mail, Heart, MessageCircle } from 'lucide-react';
 
 export default function Footer({ onOpenCareGuide }) {
   return (
@@ -19,19 +18,8 @@ export default function Footer({ onOpenCareGuide }) {
         }}>
           {/* Brand Info */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-              <div style={{
-                width: '36px',
-                height: '36px',
-                background: '#DC2626',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justify: 'center'
-              }}>
-                <Award size={20} color="#FFFFFF" />
-              </div>
-              <span className="heading-display" style={{ fontSize: '1.6rem', fontWeight: 700, color: '#FFF' }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <span className="heading-display" style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFF' }}>
                 PRO <span style={{ color: '#DC2626' }}>CRICKET</span>
               </span>
             </div>

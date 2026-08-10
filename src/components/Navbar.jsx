@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Heart, Search, Award, Compass, HelpCircle, Sliders, Menu, X } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Compass, HelpCircle, Sliders, Menu, X } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -25,37 +25,25 @@ export default function Navbar({
         paddingBottom: '0.5rem',
         gap: '1rem'
       }}>
-        {/* Brand Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer' }}>
-          <div style={{
-            width: '38px',
-            height: '38px',
-            background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-            borderRadius: '10px',
-            display: 'flex',
-            alignItems: 'center',
-            justify: 'center',
-            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.15)',
-            border: '1px solid #DC2626'
-          }}>
-            <Award size={22} color="#DC2626" />
-          </div>
+        {/* Clean Brand Logo */}
+        <div style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
           <div>
             <div className="heading-display" style={{
-              fontSize: '1.6rem',
+              fontSize: '1.75rem',
               lineHeight: 0.9,
-              fontWeight: 700,
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '0.05em'
             }}>
               PRO <span style={{ color: '#DC2626' }}>CRICKET</span>
             </div>
             <div style={{
-              fontSize: '0.6rem',
-              fontWeight: 600,
+              fontSize: '0.62rem',
+              fontWeight: 700,
               color: '#64748B',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase'
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              marginTop: '0.1rem'
             }}>
               Master Crafted Equipment
             </div>
