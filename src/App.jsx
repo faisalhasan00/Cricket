@@ -193,11 +193,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: '1.75rem'
-            }}>
+            <div className="responsive-product-grid">
               {filteredProducts.map(product => (
                 <ProductCard
                   key={product.id}

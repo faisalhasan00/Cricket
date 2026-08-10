@@ -1,5 +1,5 @@
-import React from 'react';
-import { ShoppingBag, Heart, Search, Award, Compass, HelpCircle, Sliders } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShoppingBag, Heart, Search, Award, Compass, HelpCircle, Sliders, Menu, X } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -12,20 +12,24 @@ export default function Navbar({
   onOpenCareGuide,
   onOpenCustomizer
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="glass-header" style={{ position: 'sticky', top: 0, zIndex: 50 }}>
       <div className="container" style={{
         display: 'flex',
         alignItems: 'center',
         justify: 'space-between',
-        height: '75px',
-        gap: '1.5rem'
+        minHeight: '70px',
+        paddingTop: '0.5rem',
+        paddingBottom: '0.5rem',
+        gap: '1rem'
       }}>
         {/* Brand Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer' }}>
           <div style={{
-            width: '42px',
-            height: '42px',
+            width: '38px',
+            height: '38px',
             background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             borderRadius: '10px',
             display: 'flex',
@@ -34,11 +38,11 @@ export default function Navbar({
             boxShadow: '0 4px 12px rgba(15, 23, 42, 0.15)',
             border: '1px solid #D4AF37'
           }}>
-            <Award size={24} color="#D4AF37" />
+            <Award size={22} color="#D4AF37" />
           </div>
           <div>
             <div className="heading-display" style={{
-              fontSize: '1.8rem',
+              fontSize: '1.6rem',
               lineHeight: 0.9,
               fontWeight: 700,
               color: '#0F172A',
@@ -47,10 +51,10 @@ export default function Navbar({
               APEX <span style={{ color: '#D4AF37' }}>CRICKET</span>
             </div>
             <div style={{
-              fontSize: '0.65rem',
+              fontSize: '0.6rem',
               fontWeight: 600,
               color: '#64748B',
-              letterSpacing: '0.15em',
+              letterSpacing: '0.12em',
               textTransform: 'uppercase'
             }}>
               Master Crafted Equipment
@@ -58,28 +62,27 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Search Bar */}
-        <div style={{ flex: 1, maxWidth: '380px', position: 'relative' }}>
+        {/* Desktop Search Bar */}
+        <div className="mobile-hide" style={{ flex: 1, maxWidth: '360px', position: 'relative' }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
             background: '#F1F5F9',
             borderRadius: '9999px',
-            padding: '0.5rem 1rem',
-            border: '1px solid #E2E8F0',
-            transition: 'all 0.2s ease'
+            padding: '0.45rem 0.9rem',
+            border: '1px solid #E2E8F0'
           }}>
-            <Search size={18} color="#64748B" style={{ marginRight: '0.5rem' }} />
+            <Search size={16} color="#64748B" style={{ marginRight: '0.4rem' }} />
             <input
               type="text"
-              placeholder="Search bats, English willow, Pittards gloves..."
+              placeholder="Search bats, gloves, pads..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
                 width: '100%',
                 background: 'transparent',
                 border: 'none',
-                fontSize: '0.875rem',
+                fontSize: '0.82rem',
                 color: '#0F172A'
               }}
             />
@@ -100,26 +103,26 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Actions & Utilities */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          {/* Custom Bat Configurator Button (Inspired by ZS Cricket) */}
+        {/* Desktop Actions */}
+        <div className="mobile-hide" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          {/* Custom Bat Configurator Button */}
           <button
             onClick={onOpenCustomizer}
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.4rem',
+              gap: '0.35rem',
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
               color: '#D4AF37',
               border: '1px solid #D4AF37',
-              padding: '0.5rem 0.85rem',
+              padding: '0.45rem 0.8rem',
               borderRadius: '8px',
               fontWeight: 700,
-              fontSize: '0.8rem',
+              fontSize: '0.78rem',
               boxShadow: '0 4px 10px rgba(15,23,42,0.15)'
             }}>
-            <Sliders size={16} color="#D4AF37" />
-            <span>Custom Bat Configurator</span>
+            <Sliders size={15} color="#D4AF37" />
+            <span>Custom Configurator</span>
           </button>
 
           {/* Bat Finder Wizard Button */}
@@ -128,20 +131,20 @@ export default function Navbar({
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.4rem',
+              gap: '0.35rem',
               background: '#FFFBEB',
               color: '#92400E',
               border: '1px solid #FDE68A',
-              padding: '0.5rem 0.85rem',
+              padding: '0.45rem 0.8rem',
               borderRadius: '8px',
               fontWeight: 600,
-              fontSize: '0.8rem'
+              fontSize: '0.78rem'
             }}>
-            <Compass size={16} color="#D4AF37" />
+            <Compass size={15} color="#D4AF37" />
             <span>Bat Finder</span>
           </button>
 
-          {/* Wishlist */}
+          {/* Wishlist Button */}
           <button
             onClick={onOpenWishlist}
             aria-label="Wishlist"
@@ -149,13 +152,13 @@ export default function Navbar({
               position: 'relative',
               background: '#F8FAFC',
               border: '1px solid #E2E8F0',
-              padding: '0.6rem',
+              padding: '0.5rem',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
               justify: 'center'
             }}>
-            <Heart size={20} color={wishlistCount > 0 ? '#DC2626' : '#475569'} fill={wishlistCount > 0 ? '#DC2626' : 'none'} />
+            <Heart size={18} color={wishlistCount > 0 ? '#DC2626' : '#475569'} fill={wishlistCount > 0 ? '#DC2626' : 'none'} />
             {wishlistCount > 0 && (
               <span style={{
                 position: 'absolute',
@@ -163,10 +166,10 @@ export default function Navbar({
                 right: '-4px',
                 background: '#DC2626',
                 color: '#FFF',
-                fontSize: '0.65rem',
+                fontSize: '0.6rem',
                 fontWeight: 800,
-                width: '18px',
-                height: '18px',
+                width: '16px',
+                height: '16px',
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
@@ -177,36 +180,178 @@ export default function Navbar({
             )}
           </button>
 
-          {/* Shopping Cart Drawer Toggle */}
+          {/* Cart Button */}
           <button
             onClick={onOpenCart}
             style={{
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
               color: '#FFFFFF',
               border: '1px solid #D4AF37',
-              padding: '0.55rem 1.1rem',
+              padding: '0.5rem 1rem',
               borderRadius: '10px',
               display: 'flex',
               alignItems: 'center',
-              gap: '0.6rem',
-              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.15)',
-              position: 'relative'
+              gap: '0.5rem',
+              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.15)'
             }}>
-            <ShoppingBag size={18} color="#D4AF37" />
-            <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>Cart</span>
+            <ShoppingBag size={17} color="#D4AF37" />
+            <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>Cart</span>
             <span style={{
               background: '#D4AF37',
               color: '#0F172A',
               fontWeight: 800,
-              fontSize: '0.75rem',
-              padding: '0.1rem 0.45rem',
+              fontSize: '0.72rem',
+              padding: '0.1rem 0.4rem',
               borderRadius: '9999px'
             }}>
               {cartCount}
             </span>
           </button>
         </div>
+
+        {/* Mobile Header Buttons (Cart + Hamburger) */}
+        <div style={{ display: 'none' }} className="mobile-show-flex">
+          <style>{`
+            @media (max-width: 768px) {
+              .mobile-show-flex { display: flex !important; align-items: center; gap: 0.6rem; }
+            }
+          `}</style>
+          
+          <button
+            onClick={onOpenCart}
+            style={{
+              background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+              color: '#FFFFFF',
+              border: '1px solid #D4AF37',
+              padding: '0.45rem 0.85rem',
+              borderRadius: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem'
+            }}>
+            <ShoppingBag size={16} color="#D4AF37" />
+            <span style={{
+              background: '#D4AF37',
+              color: '#0F172A',
+              fontWeight: 800,
+              fontSize: '0.7rem',
+              padding: '0.1rem 0.35rem',
+              borderRadius: '9999px'
+            }}>
+              {cartCount}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Navigation Menu"
+            style={{
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              padding: '0.45rem',
+              borderRadius: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              justify: 'center'
+            }}>
+            {mobileMenuOpen ? <X size={20} color="#0F172A" /> : <Menu size={20} color="#0F172A" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Collapsible Navigation Menu */}
+      {mobileMenuOpen && (
+        <div className="animate-fade-in" style={{
+          background: '#FFFFFF',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '1rem 1.25rem',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.85rem'
+        }}>
+          {/* Mobile Search */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            background: '#F1F5F9',
+            borderRadius: '8px',
+            padding: '0.5rem 0.85rem',
+            border: '1px solid #E2E8F0'
+          }}>
+            <Search size={16} color="#64748B" style={{ marginRight: '0.4rem' }} />
+            <input
+              type="text"
+              placeholder="Search bats, gloves, pads..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                width: '100%',
+                background: 'transparent',
+                border: 'none',
+                fontSize: '0.85rem',
+                color: '#0F172A'
+              }}
+            />
+          </div>
+
+          <button
+            onClick={() => { setMobileMenuOpen(false); onOpenCustomizer(); }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justify: 'center',
+              gap: '0.5rem',
+              background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+              color: '#D4AF37',
+              border: '1px solid #D4AF37',
+              padding: '0.7rem',
+              borderRadius: '8px',
+              fontWeight: 700,
+              fontSize: '0.85rem'
+            }}>
+            <Sliders size={16} color="#D4AF37" />
+            <span>Custom Bat Configurator</span>
+          </button>
+
+          <button
+            onClick={() => { setMobileMenuOpen(false); onOpenWizard(); }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justify: 'center',
+              gap: '0.5rem',
+              background: '#FFFBEB',
+              color: '#92400E',
+              border: '1px solid #FDE68A',
+              padding: '0.7rem',
+              borderRadius: '8px',
+              fontWeight: 700,
+              fontSize: '0.85rem'
+            }}>
+            <Compass size={16} color="#D4AF37" />
+            <span>Bat Finder Wizard</span>
+          </button>
+
+          <button
+            onClick={() => { setMobileMenuOpen(false); onOpenCareGuide(); }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justify: 'center',
+              gap: '0.5rem',
+              background: '#F8FAFC',
+              color: '#475569',
+              border: '1px solid #E2E8F0',
+              padding: '0.7rem',
+              borderRadius: '8px',
+              fontWeight: 600,
+              fontSize: '0.85rem'
+            }}>
+            <HelpCircle size={16} color="#64748B" />
+            <span>Bat Care & Knocking Guide</span>
+          </button>
+        </div>
+      )}
     </header>
   );
 }

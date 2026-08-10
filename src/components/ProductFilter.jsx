@@ -29,13 +29,8 @@ export default function ProductFilter({
         gap: '1rem',
         marginBottom: '1rem'
       }}>
-        {/* Category Pills */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          flexWrap: 'wrap'
-        }}>
+        {/* Scrollable Category Pills on Mobile */}
+        <div className="scrollable-categories">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -46,10 +41,11 @@ export default function ProductFilter({
                   background: isActive ? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' : '#F8FAFC',
                   color: isActive ? '#FFFFFF' : '#475569',
                   border: isActive ? '1px solid #D4AF37' : '1px solid #E2E8F0',
-                  padding: '0.5rem 1rem',
+                  padding: '0.45rem 0.95rem',
                   borderRadius: '9999px',
                   fontWeight: isActive ? 700 : 500,
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
+                  flexShrink: 0,
                   boxShadow: isActive ? '0 4px 12px rgba(15, 23, 42, 0.15)' : 'none'
                 }}>
                 {cat.name}
@@ -59,12 +55,12 @@ export default function ProductFilter({
         </div>
 
         {/* Product Count & Sort controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>
             Showing <strong style={{ color: '#0F172A' }}>{totalResults}</strong> items
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F8FAFC', padding: '0.35rem 0.75rem', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', background: '#F8FAFC', padding: '0.35rem 0.65rem', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
             <ArrowUpDown size={14} color="#64748B" />
             <select
               value={sortBy}
@@ -72,7 +68,7 @@ export default function ProductFilter({
               style={{
                 background: 'transparent',
                 border: 'none',
-                fontSize: '0.82rem',
+                fontSize: '0.8rem',
                 color: '#0F172A',
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -94,7 +90,8 @@ export default function ProductFilter({
         paddingTop: '0.75rem',
         borderTop: '1px solid #F1F5F9',
         fontSize: '0.8rem',
-        color: '#64748B'
+        color: '#64748B',
+        flexWrap: 'wrap'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600, color: '#0F172A' }}>
           <SlidersHorizontal size={14} color="#D4AF37" />
@@ -110,7 +107,7 @@ export default function ProductFilter({
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           style={{
             flex: 1,
-            maxWidth: '260px',
+            minWidth: '160px',
             accentColor: '#D4AF37',
             cursor: 'pointer'
           }}

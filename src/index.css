@@ -37,7 +37,8 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #F1F5F9;
@@ -64,9 +65,10 @@ input, select, textarea {
 }
 
 .container {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
 }
 
 /* Typography Helpers */
@@ -76,23 +78,79 @@ input, select, textarea {
   text-transform: uppercase;
 }
 
+/* Horizontal scroll category container */
+.scrollable-categories {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollable-categories::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive Modal Container */
+.responsive-modal {
+  background: #FFFFFF;
+  border-radius: 24px;
+  max-width: 900px;
+  width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Responsive Grid layouts */
+.responsive-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .heading-display {
+    font-size: 2.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .heading-display {
+    font-size: 2.1rem !important;
+  }
+  .responsive-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .mobile-hide {
+    display: none !important;
+  }
+  .mobile-full-width {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .responsive-product-grid {
+    grid-template-columns: 1fr;
+  }
+  .heading-display {
+    font-size: 1.8rem !important;
+  }
+}
+
 /* Badge Styles */
 .badge-gold {
   background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
   color: #92400E;
   border: 1px solid #FDE68A;
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  border-radius: 9999px;
-}
-
-.badge-blue {
-  background: #EFF6FF;
-  color: #1E40AF;
-  border: 1px solid #BFDBFE;
   font-weight: 700;
   font-size: 0.7rem;
   letter-spacing: 0.05em;
@@ -112,11 +170,6 @@ input, select, textarea {
   to { transform: translateX(0); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
 .animate-fade-in {
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -127,7 +180,7 @@ input, select, textarea {
 
 /* Glassmorphism Header */
 .glass-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
