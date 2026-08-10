@@ -5,7 +5,7 @@ export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(true);
 
   const handleClick = () => {
-    window.open('https://api.whatsapp.com/send?phone=919876543210&text=Hi%20Apex%20Cricket!%20I%20want%20help%20selecting%20a%20Grade%201%2B%20English%20Willow%20bat.', '_blank');
+    window.open('https://api.whatsapp.com/send?phone=919876543210&text=Hi!%20I%20want%20help%20selecting%20a%20Grade%201%2B%20English%20Willow%20bat.', '_blank');
   };
 
   return (

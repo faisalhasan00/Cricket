@@ -9,7 +9,7 @@ export default function FaqSection() {
     },
     {
       q: 'Is the 15,000 Machine Knocking-In service completely free?',
-      a: 'Yes! Every English and Kashmir Willow bat purchased at Apex Cricket includes our complimentary 15,000 precision machine knocking-in service, raw linseed oiling, clear face protection sheet, and rubber toe guard application before dispatch.'
+      a: 'Yes! Every English and Kashmir Willow bat purchased at our store includes our complimentary 15,000 precision machine knocking-in service, raw linseed oiling, clear face protection sheet, and rubber toe guard application before dispatch.'
     },
     {
       q: 'Can I specify custom bat weight, handle shape, or custom laser name engraving?',
@@ -20,7 +20,7 @@ export default function FaqSection() {
       a: 'All equipment is packed in shockproof padded wooden bat sleeves and heavy-duty double-walled corrugated boxes with transit insurance. We ship via express air courier (DHL / FedEx / BlueDart) with real-time tracking.'
     },
     {
-      q: 'What warranty is included with Apex Cricket equipment?',
+      q: 'What warranty is included with our cricket equipment?',
       a: 'We offer a 1-Year Comprehensive Warranty covering cane handle split or handle binding loosening under normal match conditions, plus a 100% Genuine Willow Authenticity Guarantee backed by our laser-hologram serial verification.'
     }
   ];

@@ -7,7 +7,7 @@ import padsImg from '../assets/pads.png';
 
 export default function InstagramFeed() {
   const POSTS = [
-    { image: batHero, likes: '3.4k', handle: '@vk_cricket_club', caption: 'Scored 112* with the new Apex Sovereign! Best ping in the league 🔥 #OwnTheGame' },
+    { image: batHero, likes: '3.4k', handle: '@vk_cricket_club', caption: 'Scored 112* with the new Sovereign Player Edition! Best ping in the league 🔥 #OwnTheGame' },
     { image: glovesImg, likes: '2.1k', handle: '@aus_premier_league', caption: 'Pittards leather gloves feel like butter. Unmatched grip! 🏏' },
     { image: padsImg, likes: '4.8k', handle: '@uk_county_stars', caption: 'Lightest leg guards in the market. Zero weight penalties on quick singles!' },
     { image: batPro, likes: '5.2k', handle: '@mumbai_cricket_academy', caption: 'Grade 1 English Willow cleft with 11 straight clean grains!' }
@@ -41,7 +41,7 @@ export default function InstagramFeed() {
           </div>
 
           <h2 className="heading-display" style={{ fontSize: '2.6rem', fontWeight: 700, color: '#0F172A' }}>
-            TAG US @APEXCRICKET ON INSTAGRAM
+            TAG US @PROCRICKETSTORE ON INSTAGRAM
           </h2>
         </div>
 

@@ -8,7 +8,7 @@ export default function ReviewsSection() {
       role: 'First-Grade Club Captain, Sydney',
       rating: 5,
       title: 'Sensational Ping & Incredible Balance!',
-      comment: 'Ordered the Apex Sovereign Grade 1+ English Willow with the 15,000 knocking service. Bat arrived in 4 days, pre-oiled with 11 straight clean grains. Scored a 94 off 62 balls on debut!'
+      comment: 'Ordered the Sovereign Grade 1+ English Willow with the 15,000 knocking service. Bat arrived in 4 days, pre-oiled with 11 straight clean grains. Scored a 94 off 62 balls on debut!'
     },
     {
       name: 'Aarav Sharma',

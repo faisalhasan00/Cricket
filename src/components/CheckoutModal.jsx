@@ -32,7 +32,7 @@ export default function CheckoutModal({
   };
 
   const handleCompleteOrder = () => {
-    const generatedId = 'APEX-' + Math.floor(100000 + Math.random() * 900000);
+    const generatedId = 'PRO-' + Math.floor(100000 + Math.random() * 900000);
     setOrderId(generatedId);
     setStep(3);
 

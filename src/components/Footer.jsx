@@ -42,7 +42,7 @@ export default function Footer({ onOpenCareGuide }) {
                 <Award size={20} color="#0F172A" />
               </div>
               <span className="heading-display" style={{ fontSize: '1.6rem', fontWeight: 700, color: '#FFF' }}>
-                APEX <span style={{ color: '#D4AF37' }}>CRICKET</span>
+                PRO <span style={{ color: '#D4AF37' }}>CRICKET</span>
               </span>
             </div>
             <p style={{ fontSize: '0.82rem', color: '#94A3B8', lineHeight: 1.6, marginBottom: '1.25rem' }}>
@@ -148,7 +148,7 @@ export default function Footer({ onOpenCareGuide }) {
           color: '#64748B'
         }}>
           <div>
-            © 2026 APEX CRICKET CRAFTSMEN. Inspired by SS Ton, SG, MRF, Gray-Nicolls, Kookaburra & DSC.
+            © 2026 PRO CRICKET CRAFTSMEN. Inspired by SS Ton, SG, MRF, Gray-Nicolls, Kookaburra & DSC.
           </div>
           <div style={{ display: 'flex', gap: '1rem', fontWeight: 600 }}>
             <span>Privacy Policy</span>

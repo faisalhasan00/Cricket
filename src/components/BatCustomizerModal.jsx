@@ -30,7 +30,7 @@ export default function BatCustomizerModal({ isOpen, onClose, onAddToCart }) {
       id: 'custom-bat-' + Date.now(),
       name: `Custom Configured ${willowGrade.split(' (')[0]} Bat`,
       category: 'english-willow',
-      brand: 'Apex Crown Custom',
+      brand: 'Crown Custom Series',
       price: totalPrice,
       originalPrice: totalPrice + 5000,
       image: batHero,

@@ -48,7 +48,7 @@ export default function Navbar({
               color: '#0F172A',
               letterSpacing: '0.05em'
             }}>
-              APEX <span style={{ color: '#D4AF37' }}>CRICKET</span>
+              PRO <span style={{ color: '#D4AF37' }}>CRICKET</span>
             </div>
             <div style={{
               fontSize: '0.6rem',
