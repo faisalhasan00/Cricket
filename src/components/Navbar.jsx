@@ -209,11 +209,11 @@ export default function Navbar({
           </button>
         </div>
 
-        {/* Mobile Header Buttons (Cart + Hamburger) */}
+        {/* Mobile Header Buttons (Cart + Far Right Hamburger Button) */}
         <div style={{ display: 'none' }} className="mobile-show-flex">
           <style>{`
             @media (max-width: 768px) {
-              .mobile-show-flex { display: flex !important; align-items: center; gap: 0.6rem; }
+              .mobile-show-flex { display: flex !important; align-items: center; gap: 0.6rem; margin-left: auto; }
             }
           `}</style>
           
@@ -242,19 +242,21 @@ export default function Navbar({
             </span>
           </button>
 
+          {/* Far Right Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
             style={{
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
-              padding: '0.45rem',
+              background: '#0F172A',
+              border: '1px solid #D4AF37',
+              padding: '0.5rem',
               borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
-              justify: 'center'
+              justify: 'center',
+              boxShadow: '0 2px 8px rgba(15,23,42,0.2)'
             }}>
-            {mobileMenuOpen ? <X size={20} color="#0F172A" /> : <Menu size={20} color="#0F172A" />}
+            {mobileMenuOpen ? <X size={20} color="#D4AF37" /> : <Menu size={20} color="#D4AF37" />}
           </button>
         </div>
       </div>
@@ -267,7 +269,8 @@ export default function Navbar({
           padding: '1rem 1.25rem',
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.85rem'
+          gap: '0.85rem',
+          boxShadow: '0 10px 25px rgba(0,0,0,0.1)'
         }}>
           {/* Mobile Search */}
           <div style={{
