@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ShowroomBatWall from './components/ShowroomBatWall';
 import TrustBadges from './components/TrustBadges';
 import ProductFilter from './components/ProductFilter';
 import ProductCard from './components/ProductCard';
@@ -136,8 +135,6 @@ export default function App() {
       />
 
       <TrustBadges />
-
-      <ShowroomBatWall onExploreClick={scrollToCatalog} />
 
       {/* Main Product Catalog Section */}
       <main id="catalog-section" style={{ flex: 1, padding: '3.5rem 0' }}>
